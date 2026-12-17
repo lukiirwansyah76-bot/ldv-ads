@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Formulir kebutuhan promosi dan digital advertising LDV Ads.">
+<meta name="theme-color" content="#101010">
+<title>Formulir Konsultasi — LDV Ads</title>
+<style>
+:root{--bg:#0d0e10;--panel:#17191c;--gold:#d8b56d;--cream:#f1d99e;--white:#f5f2eb;--muted:#aaa69c;--line:#303136}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.6 system-ui,sans-serif}.wrap{width:min(760px,91%);margin:auto}.top{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.brand{font-weight:900;letter-spacing:1.5px}.brand span,.eyebrow{color:var(--gold)}a{color:var(--cream);text-decoration:none}.hero{padding:45px 0 24px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.12;margin:12px 0}.muted{color:var(--muted)}form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0 50px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}label{font-weight:700;font-size:14px}input,select,textarea{width:100%;background:#101114;color:var(--white);border:1px solid #414249;border-radius:8px;padding:12px;font:inherit}textarea{min-height:105px;resize:vertical}.hint{font-size:12px;color:var(--muted)}button{border:0;border-radius:9px;background:var(--gold);color:#17130b;padding:13px 18px;font-weight:900;font:inherit;cursor:pointer;width:100%;margin-top:18px}.notice{font-size:13px;color:var(--muted);border-left:2px solid var(--gold);padding-left:12px;margin-top:16px}.foot{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}@media(max-width:600px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}form{padding:18px}}
+</style></head>
+<body><header class="wrap top"><a class="brand" href="index.html">LDV <span>ADS</span></a><a href="index.html">Kembali ke website</a></header>
+<main class="wrap"><div class="hero"><div class="eyebrow">CLIENT INQUIRY · PROJECT BRIEF</div><h1>Ceritakan kebutuhan promosi bisnis Anda.</h1><p class="muted">Isi informasi berikut agar tim LDV Ads dapat memahami kebutuhan Anda dan menyiapkan konsultasi yang relevan. Mengisi formulir ini belum berarti pemesanan atau persetujuan biaya.</p></div>
+<form id="brief">
+<div class="grid">
+<div class="field"><label for="name">Nama Anda *</label><input id="name" name="name" required autocomplete="name" placeholder="Nama lengkap"></div>
+<div class="field"><label for="business">Nama bisnis / brand *</label><input id="business" name="business" required placeholder="Nama usaha"></div>
+<div class="field"><label for="email">Email untuk dihubungi *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="nama@email.com"></div>
+<div class="field"><label for="contact">WhatsApp / kontak lain</label><input id="contact" name="contact" placeholder="Nomor dengan kode negara"></div>
+<div class="field"><label for="location">Kota / negara target</label><input id="location" name="location" placeholder="Contoh: Bandung, Indonesia"></div>
+<div class="field"><label for="platform">Platform yang diminati</label><select id="platform" name="platform"><option>Belum tahu, minta rekomendasi</option><option>Meta Ads (Facebook / Instagram)</option><option>Google Ads</option><option>TikTok Ads</option><option>Platform lainnya</option></select></div>
+<div class="field"><label for="package">Layanan yang diminati</label><select id="package" name="package"><option>Belum yakin, ingin konsultasi</option><option>Starter — Rp299.000</option><option>Growth — Rp749.000</option><option>Pro — Rp1.499.000 / bulan</option><option>Penawaran khusus</option></select></div>
+<div class="field"><label for="budget">Perkiraan anggaran iklan (di luar jasa)</label><select id="budget" name="budget"><option>Belum ditentukan</option><option>Di bawah Rp500.000 / bulan</option><option>Rp500.000–Rp2.000.000 / bulan</option><option>Rp2.000.000–Rp5.000.000 / bulan</option><option>Di atas Rp5.000.000 / bulan</option></select></div>
+<div class="field wide"><label for="goal">Apa tujuan promosi Anda?</label><textarea id="goal" name="goal" placeholder="Contoh: meningkatkan pesan WhatsApp, penjualan online, kunjungan toko, atau memperkenalkan produk baru."></textarea></div>
+<div class="field wide"><label for="links">Link website / media sosial / katalog (opsional)</label><input id="links" name="links" type="url" placeholder="https://"></div>
+</div>
+<button type="submit">Kirim Brief melalui Email</button>
+<p class="notice">Saat tombol ditekan, aplikasi email di perangkat Anda akan terbuka dengan ringkasan brief yang sudah disiapkan. Periksa kembali lalu tekan Kirim. Tidak ada data yang otomatis dikirim atau disimpan oleh formulir ini.</p>
+</form></main>
+<footer class="wrap foot">© 2026 LDV ADS · LUKI DIGITAL VISION · <a href="privacy.html">Kebijakan Privasi</a></footer>
+<script>
+document.getElementById('brief').addEventListener('submit',function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim()||'-';const body=['Halo LDV Ads, saya ingin konsultasi layanan digital advertising.','','Nama: '+v('name'),'Bisnis: '+v('business'),'Email: '+v('email'),'Kontak: '+v('contact'),'Lokasi/target: '+v('location'),'Platform: '+v('platform'),'Paket: '+v('package'),'Anggaran iklan: '+v('budget'),'Tujuan: '+v('goal'),'Link: '+v('links'),'','Mohon informasi langkah selanjutnya.'].join('\n');const url='mailto:Lukiirwansyah76@gmail.com?subject='+encodeURIComponent('Brief Konsultasi LDV Ads - '+v('business'))+'&body='+encodeURIComponent(body);window.location.href=url;});
+</script></body></html>
