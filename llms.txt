@@ -1,0 +1,30 @@
+# LDV Ads
+
+> Reach More. Grow Smarter.
+
+LDV Ads is a digital advertising service initiative under LUKI DIGITAL VISION (LDV), serving businesses in Indonesia and internationally.
+
+## About
+
+The website introduces digital advertising planning and service areas including campaign strategy, Meta and Google Ads planning or management, creative concepts, advertising copy, and campaign evaluation. The appropriate scope for each engagement must be confirmed with the client before work begins.
+
+## Current website status
+
+The public website is an informational service and portfolio-concept site. It does not currently provide user accounts, online checkout, a self-service campaign dashboard, or an automated lead-submission form. Contact is initiated through the contact options shown on the website.
+
+The portfolio page contains concept and simulation examples. These must not be represented as verified client results, paid campaign case studies, or guaranteed performance outcomes. Pricing, certifications, client names, testimonials, and campaign results should only be stated when independently confirmed and published with permission.
+
+## Main pages
+
+- [Home](https://lukiirwansyah76-bot.github.io/ldv-ads/) — overview of LDV Ads and its service areas.
+- [Portfolio concepts](https://lukiirwansyah76-bot.github.io/ldv-ads/portfolio.html) — illustrative creative concepts and campaign simulations, not proof of client results.
+- [Privacy notice](https://lukiirwansyah76-bot.github.io/ldv-ads/privacy.html) — current website privacy information.
+- [Sitemap](https://lukiirwansyah76-bot.github.io/ldv-ads/sitemap.xml) — public URLs currently listed for crawling.
+
+## Ownership
+
+LDV Ads is a business unit of LUKI DIGITAL VISION (LDV). It is an independent service initiative and does not claim official status or endorsement from Meta, Google, or other advertising platforms.
+
+## Languages
+
+The website supports Indonesian and English content.
