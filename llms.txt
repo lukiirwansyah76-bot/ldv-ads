@@ -1,30 +1,23 @@
-# LDV Ads
+# Ads Studio
 
-> Reach More. Grow Smarter.
+Ads Studio is an independent digital advertising brand serving businesses in Indonesia and internationally.
 
-LDV Ads is a digital advertising service initiative under LUKI DIGITAL VISION (LDV), serving businesses in Indonesia and internationally.
+## Services
+- Advertising strategy and campaign planning.
+- Meta Ads and Google Ads planning and management, subject to agreed scope and authorized account access.
+- Creative concepts and ad copywriting.
+- Campaign review, optimization recommendations, lead-generation planning and performance reporting.
 
-## About
+## Transparency
+The portfolio page contains concept and simulation examples, not verified client results or paid campaign case studies. Published prices are introductory service fees and exclude ad spend, platform fees or taxes, and custom production unless agreed otherwise. No campaign outcome is guaranteed. Ads Studio does not claim official endorsement or partnership with Meta, Google, or other advertising platforms.
 
-The website introduces digital advertising planning and service areas including campaign strategy, Meta and Google Ads planning or management, creative concepts, advertising copy, and campaign evaluation. The appropriate scope for each engagement must be confirmed with the client before work begins.
+## Public pages
+- [Home](https://lukiirwansyah76-bot.github.io/ldv-ads/) — services, packages, process and contact.
+- [Portfolio concepts](https://lukiirwansyah76-bot.github.io/ldv-ads/portfolio.html) — illustrative creative concepts, not client case studies.
+- [Project brief](https://lukiirwansyah76-bot.github.io/ldv-ads/brief.html) — inquiry form that opens the visitor's email application.
+- [FAQ](https://lukiirwansyah76-bot.github.io/ldv-ads/faq.html) — service and process information.
+- [Privacy notice](https://lukiirwansyah76-bot.github.io/ldv-ads/privacy.html) — website privacy information.
+- [Advertising guide](https://lukiirwansyah76-bot.github.io/ldv-ads/small-business-advertising-guide.html) — educational guide.
+- [Sitemap](https://lukiirwansyah76-bot.github.io/ldv-ads/sitemap.xml) — public URLs.
 
-## Current website status
-
-The public website is an informational service and portfolio-concept site. It does not currently provide user accounts, online checkout, a self-service campaign dashboard, or an automated lead-submission form. Contact is initiated through the contact options shown on the website.
-
-The portfolio page contains concept and simulation examples. These must not be represented as verified client results, paid campaign case studies, or guaranteed performance outcomes. Pricing, certifications, client names, testimonials, and campaign results should only be stated when independently confirmed and published with permission.
-
-## Main pages
-
-- [Home](https://lukiirwansyah76-bot.github.io/ldv-ads/) — overview of LDV Ads and its service areas.
-- [Portfolio concepts](https://lukiirwansyah76-bot.github.io/ldv-ads/portfolio.html) — illustrative creative concepts and campaign simulations, not proof of client results.
-- [Privacy notice](https://lukiirwansyah76-bot.github.io/ldv-ads/privacy.html) — current website privacy information.
-- [Sitemap](https://lukiirwansyah76-bot.github.io/ldv-ads/sitemap.xml) — public URLs currently listed for crawling.
-
-## Ownership
-
-LDV Ads is a business unit of LUKI DIGITAL VISION (LDV). It is an independent service initiative and does not claim official status or endorsement from Meta, Google, or other advertising platforms.
-
-## Languages
-
-The website supports Indonesian and English content.
+Ads Studio is an independent brand and is not a business unit of LUKI DIGITAL VISION.
