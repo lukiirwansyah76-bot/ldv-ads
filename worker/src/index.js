@@ -50,7 +50,12 @@ export default {
   const url=new URL(request.url), path=url.pathname;
   if(path==="/api/health" && request.method==="GET") return json({ok:true,service:"LDV Ads Studio API"},200,origin);
   if(path==="/api/admin/login" && request.method==="POST") {
-    if(!env.ADMIN_PASSWORD||!env.SESSION_SECRET) return json({error:"Admin belum dikonfigurasi."},503,origin);
+    if(!env.ADMIN_PASSWORD||!env.SESSION_SECRET||!env.DB) return json({error:"Admin atau database belum dikonfigurasi."},503,origin);
+    const loginIp=request.headers.get("CF-Connecting-IP")||"unknown";
+    const loginBucket=Math.floor(Date.now()/600000);
+    const loginKey=await hash("login:"+loginIp+env.SESSION_SECRET);
+    const loginRate=await env.DB.prepare("INSERT INTO request_limits (ip_hash, bucket, hits) VALUES (?, ?, 1) ON CONFLICT(ip_hash,bucket) DO UPDATE SET hits=hits+1 WHERE hits<5 RETURNING hits").bind(loginKey,loginBucket).all();
+    if(!loginRate.results?.length) return json({error:"Terlalu banyak percobaan login. Coba lagi sekitar 10 menit."},429,origin);
     const body=await request.json().catch(()=>null);
     if(!body||typeof body.password!=="string"||body.password.length>256) return json({error:"Permintaan tidak valid."},400,origin);
     const a=await hash(body.password), b=await hash(env.ADMIN_PASSWORD);
