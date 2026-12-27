@@ -45,7 +45,7 @@ async function admin(request,env) {
 export default {
  async fetch(request,env) {
   const origin=request.headers.get("Origin")||"";
-  if(origin!==allowedOrigin) return new Response("Forbidden origin",{status:403});
+  if(origin && origin!==allowedOrigin) return new Response("Forbidden origin",{status:403});
   if(request.method==="OPTIONS") return new Response(null,{status:204,headers:corsHeaders(origin)});
   const url=new URL(request.url), path=url.pathname;
   if(path==="/api/health" && request.method==="GET") return json({ok:true,service:"LDV Ads Studio API"},200,origin);
