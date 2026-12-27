@@ -1,4 +1,4 @@
-name = "ldv-ads-studio-api"
+name = "ldv-ads-studio"
 main = "src/index.js"
 compatibility_date = "2026-12-27"
 
