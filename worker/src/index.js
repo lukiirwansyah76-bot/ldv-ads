@@ -53,6 +53,7 @@ export default {
     if(!env.ADMIN_PASSWORD||!env.SESSION_SECRET||!env.DB) return json({error:"Admin atau database belum dikonfigurasi."},503,origin);
     const loginIp=request.headers.get("CF-Connecting-IP")||"unknown";
     const loginBucket=Math.floor(Date.now()/600000);
+    if(loginBucket%6===0) await env.DB.prepare("DELETE FROM request_limits WHERE bucket < ?").bind(loginBucket-144).run();
     const loginKey=await hash("login:"+loginIp+env.SESSION_SECRET);
     const loginRate=await env.DB.prepare("INSERT INTO request_limits (ip_hash, bucket, hits) VALUES (?, ?, 1) ON CONFLICT(ip_hash,bucket) DO UPDATE SET hits=hits+1 WHERE hits<5 RETURNING hits").bind(loginKey,loginBucket).all();
     if(!loginRate.results?.length) return json({error:"Terlalu banyak percobaan login. Coba lagi sekitar 10 menit."},429,origin);
