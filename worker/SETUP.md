@@ -7,15 +7,16 @@
 - Formulir publik tidak mengirim data ke email otomatis.
 
 ## Persiapan Cloudflare (sekali saja)
-1. Buat D1 database bernama `ldv-ads-studio`.
-2. Jalankan isi `schema.sql` pada D1 Console.
-3. Salin Database ID ke `worker/wrangler.toml`.
-4. Dari folder `worker`, deploy Worker menggunakan Wrangler.
-5. Buat secrets Worker:
+1. Buat D1 database bernama `ldv-ads-studio` melalui Cloudflare Dashboard (Workers & Pages → D1) atau `npx wrangler d1 create ldv-ads-studio`.
+2. Salin Database ID yang diberikan Cloudflare ke `database_id` pada `worker/wrangler.toml`.
+3. Dari folder `worker`, jalankan `npx wrangler d1 execute ldv-ads-studio --remote --file=./schema.sql` untuk membuat tabel.
+4. Deploy Worker dari folder `worker` dengan `npx wrangler deploy`.
+5. Buat secrets Worker melalui `npx wrangler secret put ADMIN_PASSWORD` dan `npx wrangler secret put SESSION_SECRET`. Isi nilainya saat diminta; jangan taruh secret di file repositori.
+6. Buat secrets Worker:
    - `ADMIN_PASSWORD`: kata sandi admin kuat dan unik.
    - `SESSION_SECRET`: string acak panjang (minimal 32 karakter).
-6. Pastikan binding D1 bernama `DB` sesuai wrangler.toml.
-7. Setelah deploy, salin URL Worker (contoh: `https://ldv-ads-studio-api.<subdomain>.workers.dev`) ke konstanta `API_BASE` di `brief.html` dan `admin.html`.
+7. Pastikan binding D1 bernama `DB` sesuai wrangler.toml.
+8. Setelah deploy, salin URL Worker (contoh: `https://ldv-ads-studio-api.<subdomain>.workers.dev`) ke konstanta `API_BASE` di `brief.html` dan `admin.html`.
 
 ## Endpoint
 - `GET /api/health` — cek layanan.
