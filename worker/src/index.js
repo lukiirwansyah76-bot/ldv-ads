@@ -65,7 +65,8 @@ export default {
     return json({token,expires_in:28800},200,origin);
   }
   if(path==="/api/submissions" && request.method==="POST") {
-    if(!env.DB || !env.SESSION_SECRET) return json({error:"Database atau konfigurasi keamanan belum tersedia."},503,origin);
+    if(!env.DB) return json({error:"Binding D1 DB belum terbaca oleh Worker. Periksa konfigurasi binding pada environment aktif."},503,origin);
+    if(!env.SESSION_SECRET) return json({error:"Secret SESSION_SECRET belum terbaca oleh Worker. Periksa Variables and Secrets pada environment aktif."},503,origin);
     const length=Number(request.headers.get("Content-Length")||0);
     if(length>12000) return json({error:"Data terlalu besar."},413,origin);
     const body=await request.json().catch(()=>null);
