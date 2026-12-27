@@ -1,5 +1,7 @@
 # LDV Ads Studio — Brief API
 
+Cloudflare Workers Builds root directory: `worker`.
+
 ## Komponen
 - Cloudflare Worker: menerima brief, memvalidasi input, membatasi spam, dan menyediakan API admin.
 - Cloudflare D1: menyimpan brief dan status tindak lanjut.
