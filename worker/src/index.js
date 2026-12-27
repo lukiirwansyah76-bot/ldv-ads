@@ -59,7 +59,7 @@ export default {
     return json({token,expires_in:28800},200,origin);
   }
   if(path==="/api/submissions" && request.method==="POST") {
-    if(!env.DB) return json({error:"Database belum terhubung."},503,origin);
+    if(!env.DB || !env.SESSION_SECRET) return json({error:"Database atau konfigurasi keamanan belum tersedia."},503,origin);
     const length=Number(request.headers.get("Content-Length")||0);
     if(length>12000) return json({error:"Data terlalu besar."},413,origin);
     const body=await request.json().catch(()=>null);
@@ -70,6 +70,7 @@ export default {
     const ip=request.headers.get("CF-Connecting-IP")||"unknown";
     const ipHash=await hash(ip+env.SESSION_SECRET);
     const bucket=Math.floor(Date.now()/600000);
+    if(bucket%6===0) await env.DB.prepare("DELETE FROM request_limits WHERE bucket < ?").bind(bucket-144).run();
     const rate=await env.DB.prepare("INSERT INTO request_limits (ip_hash, bucket, hits) VALUES (?, ?, 1) ON CONFLICT(ip_hash,bucket) DO UPDATE SET hits=hits+1 WHERE hits<5 RETURNING hits").bind(ipHash,bucket).all();
     if(!rate.results?.length) return json({error:"Batas pengiriman sementara tercapai. Coba lagi sekitar 10 menit."},429,origin);
     const item={
