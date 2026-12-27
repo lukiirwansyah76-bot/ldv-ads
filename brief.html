@@ -26,10 +26,28 @@ html{font-size:87.5%}body{font-size:14px!important;line-height:1.62!important}h1
 <div class="field wide"><label for="goal">Apa tujuan promosi Anda?</label><textarea id="goal" name="goal" placeholder="Contoh: meningkatkan pesan WhatsApp, penjualan online, kunjungan toko, atau memperkenalkan produk baru."></textarea></div>
 <div class="field wide"><label for="links">Link website / media sosial / katalog (opsional)</label><input id="links" name="links" type="url" placeholder="https://"></div>
 </div>
-<button type="submit">Kirim Brief melalui Email</button>
-<p class="notice">Saat tombol ditekan, aplikasi email di perangkat Anda akan terbuka dengan ringkasan brief yang sudah disiapkan. Periksa kembali lalu tekan Kirim. Tidak ada data yang otomatis dikirim atau disimpan oleh formulir ini.</p>
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="website">Jangan isi kolom ini</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button id="send-brief" type="submit">Kirim Brief</button>
+<p class="notice" id="form-message" role="status">Brief akan disimpan secara aman untuk ditinjau tim Ads Studio. Pengiriman formulir bukan persetujuan biaya atau pemesanan layanan.</p>
 </form></main>
 <footer class="wrap foot">© 2026 ADS STUDIO · Ads Studio · <a href="privacy.html">Kebijakan Privasi</a></footer>
 <script>
-document.getElementById('brief').addEventListener('submit',function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim()||'-';const body=['Halo Ads Studio, saya ingin konsultasi layanan digital advertising.','','Nama: '+v('name'),'Bisnis: '+v('business'),'Email: '+v('email'),'Kontak: '+v('contact'),'Lokasi/target: '+v('location'),'Platform: '+v('platform'),'Paket: '+v('package'),'Anggaran iklan: '+v('budget'),'Tujuan: '+v('goal'),'Link: '+v('links'),'','Mohon informasi langkah selanjutnya.'].join('\n');const url='mailto:Lukiirwansyah76@gmail.com?subject='+encodeURIComponent('Brief Konsultasi Ads Studio - '+v('business'))+'&body='+encodeURIComponent(body);window.location.href=url;});
+const API_BASE="https://REPLACE-WITH-WORKER-URL";
+document.getElementById('brief').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const form=this,button=document.getElementById('send-brief'),msg=document.getElementById('form-message');
+ const v=id=>document.getElementById(id).value.trim();
+ if(!form.reportValidity())return;
+ const data={name:v('name'),business:v('business'),email:v('email'),contact:v('contact'),location:v('location'),platform:v('platform'),package_name:v('package'),budget:v('budget'),goal:v('goal'),links:v('links'),website:v('website')};
+ if(API_BASE.includes("REPLACE-WITH-WORKER-URL")){msg.textContent="Penerimaan brief belum diaktifkan. Silakan hubungi Ads Studio melalui email resmi.";return;}
+ button.disabled=true;button.textContent="Mengirim…";msg.textContent="Mengirim brief dengan aman…";
+ try{
+  const response=await fetch(API_BASE+"/api/submissions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||"Brief belum berhasil dikirim.");
+  msg.textContent=result.message||"Brief berhasil disimpan.";
+  form.reset();button.textContent="Brief Terkirim ✓";
+ }catch(error){msg.textContent=error.message+" Anda juga dapat menghubungi email resmi Ads Studio.";button.textContent="Coba Kirim Lagi";}
+ finally{button.disabled=false;}
+});
 </script></body></html>
