@@ -15,8 +15,8 @@
    - Jalankan `npx wrangler secret put ADMIN_PASSWORD`, lalu masukkan kata sandi admin yang kuat.
    - Jalankan `npx wrangler secret put SESSION_SECRET`, lalu masukkan string acak panjang (minimal 32 karakter).
    - Jangan taruh nilai secrets di file repositori atau bagikan lewat chat.
-7. Pastikan binding D1 bernama `DB` sesuai wrangler.toml.
-8. Setelah deploy, salin URL Worker (contoh: `https://ldv-ads-studio-api.<subdomain>.workers.dev`) ke konstanta `API_BASE` di `brief.html` dan `admin.html`.
+6. Pastikan binding D1 bernama `DB` sesuai wrangler.toml.
+7. Setelah deploy, salin URL Worker (contoh: `https://ldv-ads-studio-api.<subdomain>.workers.dev`) ke konstanta `API_BASE` di `brief.html` dan `admin.html`.
 
 ## Endpoint
 - `GET /api/health` — cek layanan.
