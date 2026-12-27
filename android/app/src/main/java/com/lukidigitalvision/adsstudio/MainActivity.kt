@@ -28,8 +28,8 @@ class MainActivity : Activity() {
     private lateinit var offline: TextView
 
     private val startUrl = "https://lukiirwansyah76-bot.github.io/ldv-ads/"
+    private val hubUrl = "https://lukiirwansyah76-bot.github.io/web3-vision/?ecosystem=1"
     private val allowedHost = "lukiirwansyah76-bot.github.io"
-    private val allowedPath = "/ldv-ads"
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -89,6 +89,24 @@ class MainActivity : Activity() {
         frame.addView(offline, FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
         ))
+
+        val globeButton = TextView(this).apply {
+            text = "🌐"
+            textSize = 25f
+            gravity = Gravity.CENTER
+            contentDescription = "Buka LDV Digital World"
+            background = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(Color.rgb(9, 29, 46))
+                setStroke(dp(2), Color.rgb(101, 216, 237))
+            }
+            elevation = dp(8).toFloat()
+            setOnClickListener { webView.loadUrl(hubUrl) }
+        }
+        val globeParams = FrameLayout.LayoutParams(dp(58), dp(58), Gravity.BOTTOM or Gravity.END)
+        globeParams.setMargins(0, 0, dp(18), dp(18))
+        frame.addView(globeButton, globeParams)
+
         root.addView(frame, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
         ))
@@ -133,9 +151,7 @@ class MainActivity : Activity() {
     }
 
     private fun isInternal(uri: Uri): Boolean {
-        return uri.scheme == "https" &&
-            uri.host == allowedHost &&
-            (uri.path == allowedPath || uri.path?.startsWith("$allowedPath/") == true)
+        return uri.scheme == "https" && uri.host == allowedHost
     }
 
     private fun openExternal(uri: Uri) {
