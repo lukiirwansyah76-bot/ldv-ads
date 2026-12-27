@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://lukiirwansyah76-bot.github.io/ldv-ads/sitemap.xml
-\nDisallow: /admin.html\n
+
+Disallow: /admin.html
