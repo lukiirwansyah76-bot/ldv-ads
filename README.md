@@ -1,9 +1,9 @@
-# LDV Ads
+# Ads Studio
 
-Website resmi layanan digital advertising dari LUKI DIGITAL VISION.
+Website resmi layanan digital advertising dari independent brand.
 
 ## Website
-https://lukiirwansyah76-bot.github.io/ldv-ads/
+https://lukiirwansyah76-bot.github.io/ads-studio/
 
 ## Struktur
 - `index.html` — landing page bilingual Indonesia/English.
