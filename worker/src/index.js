@@ -1,5 +1,5 @@
 const corsHeaders = (origin) => ({
-  "Access-Control-Allow-Origin": origin,
+  "Access-Control-Allow-Origin": origin || allowedOrigin,
   "Access-Control-Allow-Methods": "GET,POST,PATCH,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type,Authorization",
   "Access-Control-Max-Age": "86400",
@@ -22,18 +22,50 @@ async function signToken(payload, secret) {
 }
 async function verifyToken(token, secret) {
   try {
-    const [head,body,sig]=token.split(".");
+    const parts=token.split(".");
+    if(parts.length!==3) return false;
+    const [head,body,sig]=parts;
     if(!head||!body||!sig) return false;
+    const header=JSON.parse(new TextDecoder().decode(fromB64u(head)));
+    if(header.alg!=="HS256"||header.typ!=="JWT") return false;
     const input=head+"."+body;
     const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
     const ok=await crypto.subtle.verify("HMAC",key,fromB64u(sig),enc.encode(input));
     if(!ok) return false;
     const p=JSON.parse(new TextDecoder().decode(fromB64u(body)));
-    return p.role==="admin" && p.exp>Date.now()/1000;
+    return p.role==="admin" && Number.isFinite(p.exp) && p.exp>Date.now()/1000;
   } catch { return false; }
 }
 async function hash(value) {
   return b64u(await crypto.subtle.digest("SHA-256",enc.encode(value)));
+}
+async function readJsonBody(request,maxBytes) {
+  const type=(request.headers.get("Content-Type")||"").toLowerCase();
+  if(!type.includes("application/json")) return {ok:false,status:415,error:"Content-Type harus application/json."};
+  if(!request.body) return {ok:false,status:400,error:"Body permintaan kosong."};
+  const reader=request.body.getReader();
+  const chunks=[];
+  let total=0;
+  try {
+    while(true) {
+      const {done,value}=await reader.read();
+      if(done) break;
+      total+=value.byteLength;
+      if(total>maxBytes) {
+        await reader.cancel();
+        return {ok:false,status:413,error:"Data terlalu besar."};
+      }
+      chunks.push(value);
+    }
+    const bytes=new Uint8Array(total);
+    let offset=0;
+    for(const chunk of chunks) { bytes.set(chunk,offset); offset+=chunk.byteLength; }
+    const value=JSON.parse(new TextDecoder().decode(bytes));
+    if(!value||typeof value!=="object"||Array.isArray(value)) return {ok:false,status:400,error:"Format data tidak valid."};
+    return {ok:true,value};
+  } catch {
+    return {ok:false,status:400,error:"JSON tidak valid."};
+  }
 }
 function clean(value,max=500) { return String(value??"").trim().replace(/[\u0000-\u001f\u007f]/g," ").slice(0,max); }
 function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && v.length<=254; }
@@ -57,8 +89,10 @@ export default {
     const loginKey=await hash("login:"+loginIp+env.SESSION_SECRET);
     const loginRate=await env.DB.prepare("INSERT INTO request_limits (ip_hash, bucket, hits) VALUES (?, ?, 1) ON CONFLICT(ip_hash,bucket) DO UPDATE SET hits=hits+1 WHERE hits<5 RETURNING hits").bind(loginKey,loginBucket).all();
     if(!loginRate.results?.length) return json({error:"Terlalu banyak percobaan login. Coba lagi sekitar 10 menit."},429,origin);
-    const body=await request.json().catch(()=>null);
-    if(!body||typeof body.password!=="string"||body.password.length>256) return json({error:"Permintaan tidak valid."},400,origin);
+    const parsed=await readJsonBody(request,1024);
+    if(!parsed.ok) return json({error:parsed.error},parsed.status,origin);
+    const body=parsed.value;
+    if(typeof body.password!=="string"||body.password.length>256) return json({error:"Permintaan tidak valid."},400,origin);
     const a=await hash(body.password), b=await hash(env.ADMIN_PASSWORD);
     if(a!==b) return json({error:"Kata sandi salah."},401,origin);
     const token=await signToken({role:"admin",exp:Math.floor(Date.now()/1000)+28800},env.SESSION_SECRET);
@@ -67,10 +101,9 @@ export default {
   if(path==="/api/submissions" && request.method==="POST") {
     if(!env.DB) return json({error:"Binding D1 DB belum terbaca oleh Worker. Periksa konfigurasi binding pada environment aktif."},503,origin);
     if(!env.SESSION_SECRET) return json({error:"Secret SESSION_SECRET belum terbaca oleh Worker. Periksa Variables and Secrets pada environment aktif."},503,origin);
-    const length=Number(request.headers.get("Content-Length")||0);
-    if(length>12000) return json({error:"Data terlalu besar."},413,origin);
-    const body=await request.json().catch(()=>null);
-    if(!body||typeof body!=="object") return json({error:"Format data tidak valid."},400,origin);
+    const parsed=await readJsonBody(request,12000);
+    if(!parsed.ok) return json({error:parsed.error},parsed.status,origin);
+    const body=parsed.value;
     if(clean(body.website,200)) return json({ok:true,message:"Permintaan diterima."},201,origin);
     const name=clean(body.name,120), business=clean(body.business,160), email=clean(body.email,254);
     if(name.length<2||business.length<2||!validEmail(email)) return json({error:"Nama, bisnis, dan email yang valid wajib diisi."},422,origin);
@@ -93,9 +126,14 @@ export default {
   }
   if(path.startsWith("/api/admin/")) {
     if(!(await admin(request,env))) return json({error:"Akses admin diperlukan atau sesi telah berakhir."},401,origin);
+    if(!env.DB) return json({error:"Binding D1 DB belum tersedia."},503,origin);
     if(path==="/api/admin/submissions" && request.method==="GET") {
-      const status=clean(url.searchParams.get("status"),20);
-      const limit=Math.min(100,Math.max(1,Number(url.searchParams.get("limit")||50)));
+      const rawStatus=url.searchParams.get("status");
+      const status=clean(rawStatus,20);
+      if(rawStatus && !["new","contacted","qualified","closed"].includes(status)) return json({error:"Filter status tidak valid."},422,origin);
+      const rawLimit=url.searchParams.get("limit");
+      const parsedLimit=rawLimit===null?50:Number(rawLimit);
+      const limit=Number.isFinite(parsedLimit)?Math.min(100,Math.max(1,Math.trunc(parsedLimit))):50;
       const query=status && ["new","contacted","qualified","closed"].includes(status)
         ? env.DB.prepare("SELECT * FROM submissions WHERE status=? ORDER BY created_at DESC LIMIT ?").bind(status,limit)
         : env.DB.prepare("SELECT * FROM submissions ORDER BY created_at DESC LIMIT ?").bind(limit);
@@ -104,8 +142,15 @@ export default {
     }
     const match=path.match(/^\/api\/admin\/submissions\/([0-9a-f-]{36})$/i);
     if(match && request.method==="PATCH") {
-      const body=await request.json().catch(()=>null);
-      if(!body||!["new","contacted","qualified","closed"].includes(body.status)) return json({error:"Status tidak valid."},422,origin);
+      const parsed=await readJsonBody(request,4096);
+      if(!parsed.ok) return json({error:parsed.error},parsed.status,origin);
+      const body=parsed.value;
+      const keys=Object.keys(body);
+      if(keys.some(key=>!["status","internal_note"].includes(key)) ||
+         !["new","contacted","qualified","closed"].includes(body.status) ||
+         typeof body.internal_note!=="string" || body.internal_note.length>2000) {
+        return json({error:"Status atau catatan internal tidak valid."},422,origin);
+      }
       const note=clean(body.internal_note,2000), updated=new Date().toISOString();
       const result=await env.DB.prepare("UPDATE submissions SET status=?, internal_note=?, updated_at=? WHERE id=?").bind(body.status,note,updated,match[1]).run();
       if(!result.meta?.changes) return json({error:"Brief tidak ditemukan."},404,origin);

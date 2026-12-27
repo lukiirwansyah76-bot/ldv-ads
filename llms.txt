@@ -14,7 +14,7 @@ The portfolio page contains concept and simulation examples, not verified client
 ## Public pages
 - [Home](https://lukiirwansyah76-bot.github.io/ldv-ads/) — services, packages, process and contact.
 - [Portfolio concepts](https://lukiirwansyah76-bot.github.io/ldv-ads/portfolio.html) — illustrative creative concepts, not client case studies.
-- [Project brief](https://lukiirwansyah76-bot.github.io/ldv-ads/brief.html) — inquiry form designed to submit a brief to the Ads Studio intake API once backend setup is complete.
+- [Project brief](https://lukiirwansyah76-bot.github.io/ldv-ads/brief.html) — inquiry form that submits a brief to the Ads Studio intake API over HTTPS.
 - [FAQ](https://lukiirwansyah76-bot.github.io/ldv-ads/faq.html) — service and process information.
 - [Privacy notice](https://lukiirwansyah76-bot.github.io/ldv-ads/privacy.html) — website privacy information.
 - [Advertising guide](https://lukiirwansyah76-bot.github.io/ldv-ads/small-business-advertising-guide.html) — educational guide.
@@ -25,4 +25,4 @@ Ads Studio is an independent brand and is not a business unit of LUKI DIGITAL VI
 ## Internal operations
 - Private inquiry dashboard: /admin.html (noindex; administrator login required).
 - Backend source and deployment guide: repository folder /worker.
-- Brief storage uses Cloudflare D1. Public intake is not operational until the Worker, D1 database, admin secrets, and frontend API URL are configured and tested.
+- Brief submissions are stored in Cloudflare D1 for authorized Ads Studio administrators to review and follow up. The Worker health endpoint, admin login, and authenticated submission-list read have been tested. Public submission and admin status-update flows still require a controlled end-to-end test before full operational sign-off.
