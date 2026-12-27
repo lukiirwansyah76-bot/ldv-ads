@@ -1,6 +1,6 @@
 # Ads Studio
 
-Website resmi layanan digital advertising dari independent brand.
+Website independen untuk layanan digital advertising Ads Studio.
 
 ## Website
 https://lukiirwansyah76-bot.github.io/ldv-ads/
@@ -15,8 +15,7 @@ https://lukiirwansyah76-bot.github.io/ldv-ads/
 GitHub Pages, branch `main`, folder root.
 
 ## Sebelum promosi
-1. Ganti alamat email contoh pada tombol konsultasi dengan email resmi.
-2. Uji tombol email dari ponsel.
-3. Pastikan halaman utama dan kebijakan privasi dapat dibuka.
+1. Uji tombol email dan formulir brief dari ponsel.
+2. Pastikan halaman utama, portofolio, FAQ, brief, dan kebijakan privasi dapat dibuka.
 
-Situs saat ini tidak memiliki formulir pengumpulan data atau sistem pembayaran. Jangan menambahkan klaim hasil kampanye, testimoni, harga, atau sertifikasi yang belum benar-benar tersedia.
+Formulir brief hanya menyusun email di aplikasi email pengunjung; situs tidak memproses pembayaran atau menyimpan pengiriman formulir di server. Jangan menambahkan klaim hasil kampanye, testimoni, harga, atau sertifikasi yang belum benar-benar tersedia.
