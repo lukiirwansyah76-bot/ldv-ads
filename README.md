@@ -3,7 +3,7 @@
 Website resmi layanan digital advertising dari independent brand.
 
 ## Website
-https://lukiirwansyah76-bot.github.io/ads-studio/
+https://lukiirwansyah76-bot.github.io/ldv-ads/
 
 ## Struktur
 - `index.html` — landing page bilingual Indonesia/English.
