@@ -5,4 +5,4 @@ compatibility_date = "2026-12-27"
 [[d1_databases]]
 binding = "DB"
 database_name = "ldv-ads-studio"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "b3c766d4-0e95-4c3f-844a-c1bca8a56046"
